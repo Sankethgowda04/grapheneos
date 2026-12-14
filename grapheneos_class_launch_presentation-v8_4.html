@@ -1,0 +1,1778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GrapheneOS: Class Launch Presentation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"SF Pro Text"', '"Inter"', 'sans-serif'],
+          },
+          colors: {
+            alabaster: '#F5F5F7',
+            midnight: '#0B0D12',
+            sysBlue: '#0071E3',
+            sysMint: '#34C759',
+            sysInk: '#1D1D1F',
+            sysSlate: '#6E6E73',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #0B0D12;
+      color: #1D1D1F;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button:focus-visible,
+    [role="switch"]:focus-visible {
+      outline: 2px solid #0071E3;
+      outline-offset: 2px;
+    }
+
+    .headline-tight {
+      letter-spacing: -0.03em;
+    }
+
+    .subhead-tight {
+      letter-spacing: -0.015em;
+    }
+
+    .apple-card-light {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 24px;
+      border: 1px solid rgba(29, 29, 31, 0.08);
+      box-shadow: 0 14px 34px rgba(11, 13, 18, 0.045), 0 2px 6px rgba(11, 13, 18, 0.02);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .apple-card-light:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 40px rgba(11, 13, 18, 0.07), 0 4px 10px rgba(11, 13, 18, 0.03);
+    }
+
+    .apple-card-dark {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 20px 46px rgba(0, 0, 0, 0.45);
+    }
+
+    .keynote-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(44px) scale(0.985);
+      transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 32px;
+      overflow-y: auto;
+    }
+
+    .keynote-slide.exit-prev {
+      transform: translateX(-44px) scale(0.985);
+    }
+
+    .keynote-slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0) scale(1);
+      z-index: 10;
+    }
+
+    .keynote-slide.surface-light {
+      background: radial-gradient(circle at 86% 14%, rgba(0, 113, 227, 0.07) 0%, transparent 45%),
+                  radial-gradient(circle at 14% 88%, rgba(52, 199, 89, 0.06) 0%, transparent 45%),
+                  #F5F5F7;
+      color: #1D1D1F;
+    }
+
+    .keynote-slide.surface-dark {
+      background: radial-gradient(circle at 78% 20%, rgba(0, 113, 227, 0.24) 0%, transparent 50%),
+                  radial-gradient(circle at 18% 82%, rgba(52, 199, 89, 0.15) 0%, transparent 48%),
+                  #0B0D12;
+      color: #F5F5F7;
+    }
+
+    .keynote-slide .anim-item {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .keynote-slide.active .anim-item:nth-child(1) { opacity: 1; transform: translateY(0); transition-delay: 0.06s; }
+    .keynote-slide.active .anim-item:nth-child(2) { opacity: 1; transform: translateY(0); transition-delay: 0.14s; }
+    .keynote-slide.active .anim-item:nth-child(3) { opacity: 1; transform: translateY(0); transition-delay: 0.22s; }
+    .keynote-slide.active .anim-item:nth-child(4) { opacity: 1; transform: translateY(0); transition-delay: 0.30s; }
+
+    @keyframes haloPulse {
+      0%, 100% { transform: scale(1); opacity: 0.6; }
+      50% { transform: scale(1.04); opacity: 0.2; }
+    }
+
+    @keyframes streamDash {
+      to { stroke-dashoffset: -24; }
+    }
+
+    @keyframes driftRight {
+      0% { transform: translateX(0); opacity: 0.95; }
+      100% { transform: translateX(64px); opacity: 0; }
+    }
+
+    .svg-halo {
+      transform-origin: center;
+      animation: haloPulse 3.2s ease-in-out infinite;
+    }
+
+    .svg-dash {
+      stroke-dasharray: 5 5;
+      animation: streamDash 1.2s linear infinite;
+    }
+
+    .svg-drift {
+      animation: driftRight 1.9s ease-out infinite;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .svg-float {
+      animation: floatSlow 3s ease-in-out infinite;
+    }
+
+    .phone-chassis {
+      background: linear-gradient(155deg, #272C3A 0%, #111520 55%, #090B10 100%);
+      border-radius: 40px;
+      border: 2.5px solid rgba(255, 255, 255, 0.26);
+      box-shadow: 0 30px 65px rgba(0, 0, 0, 0.72),
+                  0 0 0 1px rgba(255, 255, 255, 0.08),
+                  inset 0 1px 1px rgba(255, 255, 255, 0.32);
+    }
+
+    .demo-tab-btn {
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .demo-tab-btn.active-tab {
+      background: #0071E3;
+      color: #FFFFFF;
+      border-color: #38BDF8;
+      box-shadow: 0 8px 22px rgba(0, 113, 227, 0.38);
+    }
+
+    .ios-switch {
+      width: 44px;
+      height: 24px;
+      border-radius: 999px;
+      padding: 2px;
+      display: inline-flex;
+      align-items: center;
+      transition: background-color 0.22s ease;
+      flex-shrink: 0;
+    }
+
+    .ios-switch-knob {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .context-chip.active-chip {
+      background: rgba(52, 199, 89, 0.24);
+      color: #86EFAC;
+      border-color: rgba(52, 199, 89, 0.55);
+    }
+  </style>
+</head>
+<body>
+  <main id="launchDeck" class="relative w-full h-full overflow-hidden">
+
+    <!-- SLIDE 1: CLASS LAUNCH HERO (DARK MIDNIGHT) -->
+    <section class="keynote-slide surface-dark active" data-index="0" aria-label="GrapheneOS Class Launch">
+      <div class="max-w-6xl w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-6 space-y-5">
+          <p class="anim-item text-sm font-semibold uppercase tracking-widest text-sky-400">
+            Class Launch • GrapheneOS
+          </p>
+          <h1 class="anim-item headline-tight text-5xl sm:text-6xl font-extrabold text-white leading-[1.05]">
+            Meet <span class="text-sky-400">GrapheneOS</span> — a phone built for your privacy.
+          </h1>
+          <p class="anim-item subhead-tight text-lg sm:text-xl text-zinc-300 leading-relaxed max-w-xl">
+            A cleaner, safer phone system made for everyday people who want strong protection, zero hidden tracking, and real control over their apps.
+          </p>
+          <div class="anim-item flex flex-wrap gap-3 pt-1">
+            <span class="px-4 py-2 rounded-full bg-white/10 border border-white/15 text-sm font-medium text-white">
+              No Hidden Tracking
+            </span>
+            <span class="px-4 py-2 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-sm font-medium text-emerald-300">
+              Hardware Security Vault
+            </span>
+          </div>
+          <p class="anim-item text-xs font-medium text-zinc-400 pt-1">
+            Press Right Arrow or Space to continue • Left Arrow to go back
+          </p>
+        </div>
+
+        <div class="lg:col-span-6 anim-item">
+          <div class="apple-card-dark p-6 sm:p-7">
+            <svg viewBox="0 0 480 320" class="w-full h-auto" role="img" aria-label="Visual showing GrapheneOS hardware security vault and glowing shield layers">
+              <circle cx="240" cy="160" r="138" fill="none" stroke="#0071E3" stroke-width="1.5" stroke-dasharray="6 6" class="svg-halo" />
+              <circle cx="240" cy="160" r="110" fill="none" stroke="#34C759" stroke-width="1.4" opacity="0.65" />
+
+              <g class="svg-float">
+                <rect x="174" y="24" width="132" height="272" rx="28" fill="#121622" stroke="#93C5FD" stroke-width="2.2" />
+                <rect x="178" y="42" width="124" height="16" rx="6" fill="#1E293B" />
+                <circle cx="204" cy="50" r="4" fill="#38BDF8" />
+                <circle cx="220" cy="50" r="4" fill="#64748B" />
+
+                <rect x="190" y="68" width="100" height="58" rx="12" fill="rgba(52, 199, 89, 0.2)" stroke="#34C759" stroke-width="1.8" />
+                <path d="M240 76 L254 82 V93 C254 103 240 109 240 109 C240 109 226 103 226 93 V82 Z" fill="rgba(52, 199, 89, 0.25)" stroke="#86EFAC" stroke-width="1.6" />
+                <text x="240" y="121" fill="#86EFAC" font-size="8.5" font-weight="800" text-anchor="middle">Hardware Vault</text>
+
+                <rect x="190" y="134" width="100" height="44" rx="10" fill="rgba(0, 113, 227, 0.22)" stroke="#38BDF8" stroke-width="1.3" />
+                <text x="240" y="154" fill="#FFFFFF" font-size="9.5" font-weight="700" text-anchor="middle">Separate App Boxes</text>
+                <text x="240" y="168" fill="#BAE6FD" font-size="8" text-anchor="middle">No cross-app peeking</text>
+
+                <rect x="190" y="186" width="100" height="44" rx="10" fill="rgba(255, 255, 255, 0.08)" stroke="rgba(255, 255, 255, 0.24)" stroke-width="1.2" />
+                <text x="240" y="206" fill="#FFFFFF" font-size="9.5" font-weight="700" text-anchor="middle">Daily Apps Ready</text>
+                <text x="240" y="220" fill="#D4D4D8" font-size="8" text-anchor="middle">Calls, Maps, Camera</text>
+
+                <rect x="190" y="238" width="100" height="42" rx="10" fill="rgba(52, 199, 89, 0.14)" stroke="#34C759" stroke-width="1.2" />
+                <text x="240" y="257" fill="#86EFAC" font-size="9" font-weight="700" text-anchor="middle">Auto-Restart Lock</text>
+                <text x="240" y="270" fill="#D4D4D8" font-size="8" text-anchor="middle">Safe when idle</text>
+              </g>
+
+              <rect x="10" y="74" width="146" height="72" rx="14" fill="rgba(52, 199, 89, 0.14)" stroke="#34C759" stroke-width="1.4" />
+              <text x="83" y="100" fill="#86EFAC" font-size="10.5" font-weight="700" text-anchor="middle">Zero Quiet Spying</text>
+              <text x="83" y="117" fill="#E4E4E7" font-size="8.5" text-anchor="middle">Starts clean with no</text>
+              <text x="83" y="130" fill="#E4E4E7" font-size="8.5" text-anchor="middle">built-in ad trackers</text>
+              <line x1="156" y1="110" x2="174" y2="110" stroke="#34C759" stroke-width="2" class="svg-dash" />
+
+              <rect x="10" y="176" width="146" height="68" rx="14" fill="rgba(255, 255, 255, 0.06)" stroke="rgba(255, 255, 255, 0.2)" stroke-width="1.2" />
+              <text x="83" y="202" fill="#FFFFFF" font-size="10.5" font-weight="700" text-anchor="middle">Startup Safety Check</text>
+              <text x="83" y="219" fill="#D4D4D8" font-size="8.5" text-anchor="middle">Checks phone system</text>
+              <text x="83" y="232" fill="#D4D4D8" font-size="8.5" text-anchor="middle">every time it turns on</text>
+
+              <rect x="324" y="74" width="146" height="72" rx="14" fill="rgba(0, 113, 227, 0.18)" stroke="#38BDF8" stroke-width="1.4" />
+              <text x="397" y="100" fill="#7DD3FC" font-size="10.5" font-weight="700" text-anchor="middle">Internet Switch Per App</text>
+              <text x="397" y="117" fill="#E4E4E7" font-size="8.5" text-anchor="middle">Cut off internet for</text>
+              <text x="397" y="130" fill="#E4E4E7" font-size="8.5" text-anchor="middle">any app in one tap</text>
+              <line x1="306" y1="110" x2="324" y2="110" stroke="#38BDF8" stroke-width="2" class="svg-dash" />
+
+              <rect x="324" y="176" width="146" height="68" rx="14" fill="rgba(255, 255, 255, 0.06)" stroke="rgba(255, 255, 255, 0.2)" stroke-width="1.2" />
+              <text x="397" y="202" fill="#FFFFFF" font-size="10.5" font-weight="700" text-anchor="middle">Isolated App Box</text>
+              <text x="397" y="219" fill="#D4D4D8" font-size="8.5" text-anchor="middle">Everyday apps run with</text>
+              <text x="397" y="232" fill="#D4D4D8" font-size="8.5" text-anchor="middle">no VIP system access</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: WHY PRIVACY MATTERS MORE WHEN WORKING & MOVING (LIGHT ALABASTER) -->
+    <section class="keynote-slide surface-light" data-index="1" aria-label="Why Privacy Matters More When Working and Moving">
+      <div class="max-w-6xl w-full space-y-6">
+        <div class="anim-item flex flex-col md:flex-row md:items-end justify-between gap-3">
+          <div>
+            <p class="text-sm font-semibold text-sysBlue">Privacy While Working &amp; On The Move</p>
+            <h2 class="headline-tight text-4xl sm:text-5xl font-extrabold text-sysInk mt-1">
+              Privacy matters even more when you are working and moving.
+            </h2>
+          </div>
+          <p class="text-base text-sysSlate max-w-md">
+            When you work from cafes, transit, or shared spaces—and move between places—small data leaks expose client work, routes, and daily habits.
+          </p>
+        </div>
+
+        <div class="anim-item grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-7 apple-card-light p-6">
+            <svg viewBox="0 0 540 280" class="w-full h-auto" role="img" aria-label="Comparison showing how working and moving on a normal phone exposes work notes, routes, and sessions vs GrapheneOS keeping them contained">
+              <rect x="14" y="14" width="168" height="118" rx="18" fill="#FEF2F2" stroke="#FF3B30" stroke-width="1.8" />
+              <text x="98" y="38" fill="#991B1B" font-size="11" font-weight="800" text-anchor="middle">Normal Phone on Move</text>
+              <text x="98" y="55" fill="#B91C1C" font-size="8.5" text-anchor="middle">Work + travel overlap</text>
+              <rect x="30" y="68" width="136" height="48" rx="10" fill="#FFFFFF" stroke="#FCA5A5" />
+              <text x="98" y="88" fill="#1D1D1F" font-size="9.5" font-weight="700" text-anchor="middle">Work Chats, Maps &amp; Docs</text>
+              <text x="98" y="103" fill="#6E6E73" font-size="8" text-anchor="middle">Exposed across stops &amp; apps</text>
+
+              <line x1="182" y1="42" x2="312" y2="30" stroke="#FF3B30" stroke-width="2.2" class="svg-dash" />
+              <circle cx="196" cy="40" r="4.5" fill="#FF3B30" class="svg-drift" />
+              <rect x="316" y="14" width="210" height="34" rx="10" fill="#FEF2F2" stroke="#FCA5A5" />
+              <text x="421" y="35" fill="#991B1B" font-size="9.5" font-weight="700" text-anchor="middle">Work Context &amp; Drafts Exposed</text>
+
+              <line x1="182" y1="74" x2="312" y2="74" stroke="#FF3B30" stroke-width="2.2" class="svg-dash" />
+              <circle cx="196" cy="74" r="4.5" fill="#FF3B30" class="svg-drift" />
+              <rect x="316" y="57" width="210" height="34" rx="10" fill="#FEF2F2" stroke="#FCA5A5" />
+              <text x="421" y="78" fill="#991B1B" font-size="9.5" font-weight="700" text-anchor="middle">Routes &amp; Stop Patterns Tracked</text>
+
+              <line x1="182" y1="106" x2="312" y2="116" stroke="#FF9500" stroke-width="2.2" class="svg-dash" />
+              <circle cx="196" cy="108" r="4.5" fill="#FF9500" class="svg-drift" />
+              <rect x="316" y="99" width="210" height="34" rx="10" fill="#FFFBEB" stroke="#FCD34D" />
+              <text x="421" y="120" fill="#92400E" font-size="9.5" font-weight="700" text-anchor="middle">Cross-App &amp; Transit Leaks</text>
+
+              <rect x="14" y="150" width="168" height="116" rx="18" fill="#F0FDF4" stroke="#34C759" stroke-width="2" />
+              <text x="98" y="174" fill="#166534" font-size="11" font-weight="800" text-anchor="middle">GrapheneOS in Motion</text>
+              <text x="98" y="191" fill="#15803D" font-size="8.5" text-anchor="middle">Work &amp; travel stay sealed</text>
+              <rect x="30" y="204" width="136" height="48" rx="10" fill="#FFFFFF" stroke="#86EFAC" />
+              <text x="98" y="224" fill="#1D1D1F" font-size="9.5" font-weight="700" text-anchor="middle">Isolated Work &amp; Lock</text>
+              <text x="98" y="239" fill="#16A34A" font-size="8" font-weight="700" text-anchor="middle">Protected between stops</text>
+
+              <rect x="234" y="152" width="24" height="112" rx="8" fill="#34C759" />
+              <text x="246" y="211" fill="#FFFFFF" font-size="8.5" font-weight="800" text-anchor="middle" transform="rotate(-90 246 211)">SEALED</text>
+
+              <rect x="316" y="168" width="210" height="80" rx="14" fill="#F5F5F7" stroke="#D4D4D8" />
+              <text x="421" y="202" fill="#1D1D1F" font-size="10.5" font-weight="800" text-anchor="middle">Safer Work On The Move</text>
+              <text x="421" y="220" fill="#6E6E73" font-size="8.5" text-anchor="middle">Separate work box, lock &amp; auto-restart</text>
+            </svg>
+          </div>
+
+          <div class="lg:col-span-5 space-y-4">
+            <div class="apple-card-light p-5 border-l-4 border-l-[#FF3B30]">
+              <h3 class="text-lg font-bold text-sysInk">1. Working away from home raises exposure</h3>
+              <p class="text-sm text-sysSlate mt-1 leading-relaxed">
+                Checking files, client notes, or work chats on the go means more eyes, networks, and movement around your device.
+              </p>
+            </div>
+
+            <div class="apple-card-light p-5 border-l-4 border-l-[#FF9500]">
+              <h3 class="text-lg font-bold text-sysInk">2. Movement reveals routines and stops</h3>
+              <p class="text-sm text-sysSlate mt-1 leading-relaxed">
+                Travel routes, meeting spots, and background pings show where you are working and who you meet throughout the day.
+              </p>
+            </div>
+
+            <div class="apple-card-light p-5 border-l-4 border-l-[#34C759]">
+              <h3 class="text-lg font-bold text-sysInk">3. GrapheneOS protects active work &amp; transit</h3>
+              <p class="text-sm text-sysSlate mt-1 leading-relaxed">
+                Work stays boxed away from casual apps, while lock guards and auto-restart protect the phone when you step away or move.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: HOW GRAPHENEOS PROTECTS YOU (LIGHT ALABASTER) -->
+    <section class="keynote-slide surface-light" data-index="2" aria-label="How GrapheneOS Protects You">
+      <div class="max-w-6xl w-full space-y-6">
+        <div class="anim-item flex flex-col md:flex-row md:items-end justify-between gap-2">
+          <div>
+            <p class="text-sm font-semibold text-sysBlue">How GrapheneOS Protects You</p>
+            <h2 class="headline-tight text-4xl sm:text-5xl font-extrabold text-sysInk mt-0.5">
+              Three strong walls built into every phone.
+            </h2>
+          </div>
+          <p class="text-base text-sysSlate max-w-md">
+            Working together behind the scenes so your work and personal life stay safe without slowing you down.
+          </p>
+        </div>
+
+        <div class="anim-item grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="apple-card-light p-6 flex flex-col justify-between gap-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-sysBlue">Layer 1 • Separate Boxes</span>
+              <h3 class="text-xl font-bold text-sysInk mt-1">Work &amp; Personal Locked Apart</h3>
+              <p class="text-sm text-sysSlate mt-2 leading-relaxed">
+                Every app and profile lives in its own closed box. A random game or casual link cannot peek into work chats, notes, or files.
+              </p>
+            </div>
+            <div class="bg-alabaster rounded-2xl p-3 border border-black/5">
+              <svg viewBox="0 0 320 130" class="w-full h-32" role="img" aria-label="Visual showing Casual app and Work profile separated by a solid wall">
+                <rect x="10" y="18" width="114" height="94" rx="14" fill="#FFFFFF" stroke="#0071E3" stroke-width="1.8" />
+                <text x="67" y="54" fill="#1D1D1F" font-size="11" font-weight="800" text-anchor="middle">Casual App</text>
+                <text x="67" y="73" fill="#0071E3" font-size="9" text-anchor="middle">Box #1</text>
+                <text x="67" y="90" fill="#FF3B30" font-size="8.5" font-weight="700" text-anchor="middle">Cannot cross wall</text>
+
+                <rect x="146" y="12" width="28" height="106" rx="9" fill="#34C759" />
+                <text x="160" y="68" fill="#FFFFFF" font-size="8.5" font-weight="800" text-anchor="middle" transform="rotate(-90 160 68)">SOLID WALL</text>
+
+                <rect x="196" y="18" width="114" height="94" rx="14" fill="#FFFFFF" stroke="#34C759" stroke-width="1.8" />
+                <text x="253" y="54" fill="#1D1D1F" font-size="11" font-weight="800" text-anchor="middle">Work &amp; Notes</text>
+                <text x="253" y="73" fill="#16A34A" font-size="9" text-anchor="middle">Box #2</text>
+                <text x="253" y="90" fill="#16A34A" font-size="8.5" font-weight="700" text-anchor="middle">Safe while moving</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="apple-card-light p-6 flex flex-col justify-between gap-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Layer 2 • Memory Defense</span>
+              <h3 class="text-xl font-bold text-sysInk mt-1">Stronger Memory Shield</h3>
+              <p class="text-sm text-sysSlate mt-2 leading-relaxed">
+                Most phone hacks try to trick a phone’s working memory. GrapheneOS locks down memory spaces so bad links or bugs hit a dead end.
+              </p>
+            </div>
+            <div class="bg-alabaster rounded-2xl p-3 border border-black/5">
+              <svg viewBox="0 0 320 130" class="w-full h-32" role="img" aria-label="Visual showing a bad link attack bouncing off the memory shield">
+                <rect x="10" y="34" width="96" height="62" rx="12" fill="#FEF2F2" stroke="#FF3B30" stroke-width="1.6" />
+                <text x="58" y="61" fill="#991B1B" font-size="10" font-weight="800" text-anchor="middle">Bad Link</text>
+                <text x="58" y="77" fill="#B91C1C" font-size="8.5" text-anchor="middle">On public Wi-Fi</text>
+
+                <line x1="108" y1="65" x2="152" y2="65" stroke="#FF3B30" stroke-width="2.2" class="svg-dash" />
+
+                <path d="M174 22 L202 33 V64 C202 88 174 104 174 104 C174 104 146 88 146 64 V33 Z" fill="#ECFDF5" stroke="#34C759" stroke-width="2.2" />
+                <text x="174" y="68" fill="#166534" font-size="9.5" font-weight="800" text-anchor="middle">SHIELD</text>
+
+                <rect x="216" y="28" width="94" height="74" rx="12" fill="#FFFFFF" stroke="#34C759" stroke-width="1.6" />
+                <text x="263" y="61" fill="#1D1D1F" font-size="10" font-weight="800" text-anchor="middle">Phone Brain</text>
+                <text x="263" y="78" fill="#16A34A" font-size="8.5" font-weight="700" text-anchor="middle">Untouched</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="apple-card-light p-6 flex flex-col justify-between gap-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-sysBlue">Layer 3 • Startup Check</span>
+              <h3 class="text-xl font-bold text-sysInk mt-1">Startup Safety Check</h3>
+              <p class="text-sm text-sysSlate mt-2 leading-relaxed">
+                Every single time you power on the phone—especially after travel or auto-restart—a built-in safety chip checks that the phone system was not tampered with.
+              </p>
+            </div>
+            <div class="bg-alabaster rounded-2xl p-3 border border-black/5">
+              <svg viewBox="0 0 320 130" class="w-full h-32" role="img" aria-label="Visual showing Power On passing through Chip Check to Genuine System Ready">
+                <rect x="10" y="34" width="84" height="62" rx="12" fill="#EFF6FF" stroke="#0071E3" stroke-width="1.6" />
+                <text x="52" y="61" fill="#1D4ED8" font-size="10" font-weight="800" text-anchor="middle">Power On</text>
+                <text x="52" y="77" fill="#1E40AF" font-size="8" text-anchor="middle">After transit</text>
+
+                <line x1="96" y1="65" x2="118" y2="65" stroke="#0071E3" stroke-width="2" class="svg-dash" />
+
+                <rect x="120" y="26" width="84" height="78" rx="12" fill="#FFFFFF" stroke="#34C759" stroke-width="1.8" />
+                <text x="162" y="58" fill="#1D1D1F" font-size="9.5" font-weight="800" text-anchor="middle">Chip Check</text>
+                <text x="162" y="74" fill="#16A34A" font-size="8.5" font-weight="700" text-anchor="middle">100% Genuine</text>
+                <text x="162" y="88" fill="#6E6E73" font-size="7.5" text-anchor="middle">Locked safe</text>
+
+                <line x1="206" y1="65" x2="226" y2="65" stroke="#34C759" stroke-width="2" class="svg-dash" />
+
+                <rect x="228" y="34" width="82" height="62" rx="12" fill="#F0FDF4" stroke="#34C759" stroke-width="1.6" />
+                <text x="269" y="61" fill="#166534" font-size="10" font-weight="800" text-anchor="middle">Safe Start</text>
+                <text x="269" y="77" fill="#15803D" font-size="8" text-anchor="middle">Ready for work</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: LIVE INTERACTIVE PHONE DEMO (MIDNIGHT TITANIUM) -->
+    <section class="keynote-slide surface-dark" data-index="3" aria-label="Live Demo: See How It Looks and Works">
+      <div class="max-w-6xl w-full space-y-5">
+        <div class="anim-item flex flex-col md:flex-row md:items-end justify-between gap-2">
+          <div>
+            <p class="text-sm font-semibold text-sky-400">Live Interactive Demo</p>
+            <h2 class="headline-tight text-3xl sm:text-5xl font-extrabold text-white mt-0.5">
+              See How It Looks &amp; Works
+            </h2>
+          </div>
+          <p class="text-sm sm:text-base text-zinc-300 max-w-md">
+            Switch work/transit contexts, toggle live app controls, and test charging, cable data decisions, and lock defenses.
+          </p>
+        </div>
+
+        <div class="anim-item grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-5 space-y-3">
+            <button type="button" onclick="selectDemoScene(1)" id="demoTab1" class="demo-tab-btn active-tab w-full text-left p-4 rounded-2xl border border-white/15 bg-white/5 hover:bg-white/10">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-sky-200">Scene 1 • Working &amp; Moving</span>
+                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">0 Leaks</span>
+              </div>
+              <div class="text-lg font-bold text-white mt-1">Work Profile &amp; Live Tracker Blocker</div>
+              <p class="text-xs text-zinc-300 mt-1">
+                Switch between Transit Route, Cafe Wi-Fi, and Client Site to see how privacy holds up while moving.
+              </p>
+            </button>
+
+            <button type="button" onclick="selectDemoScene(2)" id="demoTab2" class="demo-tab-btn w-full text-left p-4 rounded-2xl border border-white/15 bg-white/5 hover:bg-white/10">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-sky-300">Scene 2 • Work App &amp; Switches</span>
+                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-500/20 text-sky-300">5 Switches</span>
+              </div>
+              <div class="text-lg font-bold text-white mt-1">Internet, Sensors, Location &amp; Picked Data</div>
+              <p class="text-xs text-zinc-300 mt-1">
+                Live switches for Network Access, Sensors, Rough Area Only, 1 File/Contact Only, and Isolated Google Play.
+              </p>
+            </button>
+
+            <button type="button" onclick="selectDemoScene(3)" id="demoTab3" class="demo-tab-btn w-full text-left p-4 rounded-2xl border border-white/15 bg-white/5 hover:bg-white/10">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-300">Scene 3 • Charging, Cable &amp; Lock</span>
+                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300">Cable + Lock</span>
+              </div>
+              <div class="text-lg font-bold text-white mt-1">Charge Safely, Cable Data Choice &amp; Lock</div>
+              <p class="text-xs text-zinc-300 mt-1">
+                Plug in a cable to see power vs data transfer decisions, auto-restart, backup wipe PIN, or reset.
+              </p>
+            </button>
+          </div>
+
+          <div class="lg:col-span-4 flex justify-center">
+            <div class="phone-chassis w-[312px] p-3.5 text-white select-none relative">
+              <div class="flex items-center justify-between px-3.5 pb-2 text-[11px] text-zinc-200 font-semibold tracking-tight">
+                <span id="phoneClockTop">09:41</span>
+                <span class="w-3.5 h-3.5 rounded-full bg-black border border-zinc-500/80 shadow-inner"></span>
+                <span class="flex items-center gap-1.5 text-[10px]">
+                  <span id="phoneSignalBars" class="inline-flex items-end gap-[1.5px] h-2.5">
+                    <span class="w-[2px] h-1 bg-emerald-400 rounded-xs"></span>
+                    <span class="w-[2px] h-1.5 bg-emerald-400 rounded-xs"></span>
+                    <span class="w-[2px] h-2 bg-emerald-400 rounded-xs"></span>
+                    <span class="w-[2px] h-2.5 bg-emerald-400 rounded-xs"></span>
+                  </span>
+                  <span id="phoneBatteryBadge" class="px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300 font-bold">88%</span>
+                </span>
+              </div>
+
+              <div id="demoPhoneScreen" class="rounded-[26px] bg-gradient-to-b from-[#171C2B] to-[#0E121C] border border-white/12 p-3 min-h-[410px] flex flex-col justify-between shadow-inner"></div>
+
+              <div class="pt-2.5 flex justify-center">
+                <div class="w-24 h-1 rounded-full bg-white/35"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-3">
+            <div class="apple-card-dark p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Live Under-The-Hood View</span>
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+              </div>
+              <div id="demoSideDiagram" class="bg-black/35 rounded-2xl p-2.5 border border-white/10"></div>
+              <p id="demoSideCaption" class="text-xs text-zinc-300 leading-relaxed">
+                Clean startup with zero background tracker connections while working on the move.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: CHARGING, CABLE DATA & PERMISSION DECISIONS (LIGHT ALABASTER) -->
+    <section class="keynote-slide surface-light" data-index="4" aria-label="Charging Cable Decisions and App Permission Control">
+      <div class="max-w-6xl w-full space-y-5">
+        <div class="anim-item flex flex-col md:flex-row md:items-end justify-between gap-3">
+          <div>
+            <p class="text-sm font-semibold text-sysBlue">What Makes GrapheneOS Different</p>
+            <h2 class="headline-tight text-3xl sm:text-5xl font-extrabold text-sysInk mt-0.5">
+              Charge safely &amp; decide every app permission yourself.
+            </h2>
+          </div>
+          <p class="text-sm sm:text-base text-sysSlate max-w-md">
+            Test plugging in a cable for charging vs. data transfer—and see how choosing app permissions makes a huge difference over other phones.
+          </p>
+        </div>
+
+        <div class="anim-item grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <div class="lg:col-span-6 apple-card-light p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">1. Charging &amp; Cable Flow</span>
+                <button type="button" onclick="toggleChargePhoneLock()" id="chargeLockToggleBtn" class="px-3 py-1 rounded-full text-xs font-bold border transition cursor-pointer"></button>
+              </div>
+              <h3 class="text-xl font-bold text-sysInk">Plug in a cable to see how charging &amp; data work</h3>
+              <p class="text-xs sm:text-sm text-sysSlate">
+                Charging power can flow while data transfer stays blocked by default—and you decide if data is allowed.
+              </p>
+            </div>
+
+            <div id="cableFlowDiagram" class="bg-alabaster rounded-2xl p-3 border border-black/5"></div>
+
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" onclick="setCableScenario('unplugged')" id="cableBtnUnplugged" class="py-2 px-2.5 rounded-xl text-xs font-bold border transition cursor-pointer">
+                Unplugged
+              </button>
+              <button type="button" onclick="setCableScenario('charge_only')" id="cableBtnChargeOnly" class="py-2 px-2.5 rounded-xl text-xs font-bold border transition cursor-pointer">
+                Charge (Block Data)
+              </button>
+              <button type="button" onclick="setCableScenario('allow_data')" id="cableBtnAllowData" class="py-2 px-2.5 rounded-xl text-xs font-bold border transition cursor-pointer">
+                Allow Data
+              </button>
+            </div>
+
+            <p id="cableFlowExplanation" class="text-xs text-sysInk bg-emerald-50 border border-emerald-200 rounded-xl px-3.5 py-2.5 font-medium leading-relaxed"></p>
+          </div>
+
+          <div class="lg:col-span-6 apple-card-light p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-sysBlue">2. Permission Decision Power</span>
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-sysBlue">Big Difference</span>
+              </div>
+              <h3 class="text-xl font-bold text-sysInk">Only you decide if an app gets permission</h3>
+              <p class="text-xs sm:text-sm text-sysSlate">
+                Pick an app request below and decide: <strong class="text-sysInk">Allow</strong> or <strong class="text-sysInk">Don't Allow</strong>—and compare with other phones.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2" id="permReqTabs">
+              <button type="button" onclick="selectPermissionRequest('contacts')" id="permTabContacts" class="py-2 px-2 rounded-xl text-xs font-bold border transition cursor-pointer"></button>
+              <button type="button" onclick="selectPermissionRequest('camera')" id="permTabCamera" class="py-2 px-2 rounded-xl text-xs font-bold border transition cursor-pointer"></button>
+              <button type="button" onclick="selectPermissionRequest('location')" id="permTabLocation" class="py-2 px-2 rounded-xl text-xs font-bold border transition cursor-pointer"></button>
+            </div>
+
+            <div id="permissionDecisionCard" class="rounded-2xl bg-alabaster border border-black/10 p-4 space-y-3"></div>
+
+            <div id="permissionComparisonBox" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: WORKING & DAILY APPS STILL WORK (LIGHT ALABASTER) -->
+    <section class="keynote-slide surface-light" data-index="5" aria-label="Daily and Work Apps Still Work">
+      <div class="max-w-6xl w-full space-y-6">
+        <div class="anim-item flex flex-col md:flex-row md:items-end justify-between gap-3">
+          <div>
+            <p class="text-sm font-semibold text-sysBlue">Work &amp; Daily Apps Still Work</p>
+            <h2 class="headline-tight text-4xl sm:text-5xl font-extrabold text-sysInk mt-0.5">
+              Keep working and moving smoothly inside an isolated box.
+            </h2>
+          </div>
+          <p class="text-base text-sysSlate max-w-md">
+            Maps for your route, Messaging for quick check-ins, Notes for work drafts, and Camera for records run without VIP system powers.
+          </p>
+        </div>
+
+        <div class="anim-item grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-7 apple-card-light p-6">
+            <svg viewBox="0 0 540 270" class="w-full h-auto" role="img" aria-label="Diagram showing Maps, Messaging, Camera, and Work Notes running safely inside a contained app box while moving">
+              <rect x="16" y="34" width="166" height="202" rx="20" fill="#F0FDF4" stroke="#34C759" stroke-width="2" />
+              <text x="99" y="66" fill="#166534" font-size="11.5" font-weight="800" text-anchor="middle">GrapheneOS Core</text>
+              <text x="99" y="85" fill="#15803D" font-size="9" text-anchor="middle">Holds master keys</text>
+
+              <rect x="32" y="102" width="134" height="48" rx="10" fill="#FFFFFF" stroke="#86EFAC" />
+              <text x="99" y="123" fill="#1D1D1F" font-size="9.5" font-weight="700" text-anchor="middle">Strict Boundary</text>
+              <text x="99" y="138" fill="#6E6E73" font-size="8" text-anchor="middle">No VIP system access</text>
+
+              <rect x="32" y="162" width="134" height="54" rx="10" fill="#FFFFFF" stroke="#86EFAC" />
+              <text x="99" y="185" fill="#1D1D1F" font-size="9.5" font-weight="700" text-anchor="middle">Only Allowed Data</text>
+              <text x="99" y="200" fill="#16A34A" font-size="8" font-weight="700" text-anchor="middle">You approve each step</text>
+
+              <line x1="184" y1="135" x2="246" y2="135" stroke="#0071E3" stroke-width="2.4" class="svg-dash" />
+
+              <rect x="250" y="20" width="274" height="230" rx="22" fill="#EFF6FF" stroke="#0071E3" stroke-width="2" stroke-dasharray="6 4" />
+              <text x="387" y="48" fill="#1D4ED8" font-size="11.5" font-weight="800" text-anchor="middle">Isolated App Box (Work &amp; Route Tools)</text>
+
+              <rect x="270" y="66" width="108" height="72" rx="14" fill="#FFFFFF" stroke="#BFDBFE" />
+              <text x="324" y="98" fill="#1D1D1F" font-size="11" font-weight="800" text-anchor="middle">Maps</text>
+              <text x="324" y="115" fill="#0071E3" font-size="8.5" text-anchor="middle">Routes while moving</text>
+
+              <rect x="396" y="66" width="108" height="72" rx="14" fill="#FFFFFF" stroke="#BFDBFE" />
+              <text x="450" y="98" fill="#1D1D1F" font-size="11" font-weight="800" text-anchor="middle">Messaging</text>
+              <text x="450" y="115" fill="#16A34A" font-size="8.5" text-anchor="middle">Work &amp; team alerts</text>
+
+              <rect x="270" y="154" width="108" height="72" rx="14" fill="#FFFFFF" stroke="#BFDBFE" />
+              <text x="324" y="186" fill="#1D1D1F" font-size="11" font-weight="800" text-anchor="middle">Camera</text>
+              <text x="324" y="203" fill="#0071E3" font-size="8.5" text-anchor="middle">Site &amp; document photos</text>
+
+              <rect x="396" y="154" width="108" height="72" rx="14" fill="#FFFFFF" stroke="#BFDBFE" />
+              <text x="450" y="186" fill="#1D1D1F" font-size="11" font-weight="800" text-anchor="middle">Work Notes</text>
+              <text x="450" y="203" fill="#16A34A" font-size="8.5" text-anchor="middle">Offline-friendly drafts</text>
+            </svg>
+          </div>
+
+          <div class="lg:col-span-5 space-y-4">
+            <div class="apple-card-light p-5">
+              <h3 class="text-base font-bold text-sysInk">Work tools without master phone access</h3>
+              <p class="text-sm text-sysSlate mt-1 leading-relaxed">
+                Run work or Google Play apps inside an isolated box so business tools work without taking over the whole phone.
+              </p>
+            </div>
+
+            <div class="apple-card-light p-5">
+              <h3 class="text-base font-bold text-sysInk">Reliable alerts and routes on the move</h3>
+              <p class="text-sm text-sysSlate mt-1 leading-relaxed">
+                Messages arrive on time and Maps guides your trip normally—while still respecting your location and sensor switches.
+              </p>
+            </div>
+
+            <div class="apple-card-light p-5">
+              <h3 class="text-base font-bold text-sysInk">Pause or separate work anytime</h3>
+              <p class="text-sm text-sysSlate mt-1 leading-relaxed">
+                Keep work apps boxed or turn them off after hours so work activity does not bleed into personal time.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: WHO IT HELPS MOST (LIGHT ALABASTER) -->
+    <section class="keynote-slide surface-light" data-index="6" aria-label="Who It Helps Most">
+      <div class="max-w-6xl w-full space-y-6">
+        <div class="anim-item flex flex-col md:flex-row md:items-end justify-between gap-2">
+          <div>
+            <p class="text-sm font-semibold text-sysBlue">Who It Helps Most</p>
+            <h2 class="headline-tight text-4xl sm:text-5xl font-extrabold text-sysInk mt-0.5">
+              Built for people working and moving every day.
+            </h2>
+          </div>
+          <p class="text-base text-sysSlate max-w-md">
+            Where privacy matters most when you are out working, traveling, or switching contexts.
+          </p>
+        </div>
+
+        <div class="anim-item grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="apple-card-light p-5 flex flex-col justify-between gap-4">
+            <div>
+              <div class="w-full h-24 rounded-2xl bg-blue-50 flex items-center justify-center mb-3.5">
+                <svg viewBox="0 0 100 72" class="w-24 h-16" role="img" aria-hidden="true">
+                  <rect x="22" y="12" width="56" height="48" rx="12" fill="#FFFFFF" stroke="#0071E3" stroke-width="2.2" />
+                  <rect x="31" y="21" width="38" height="12" rx="4" fill="#0071E3" />
+                  <rect x="31" y="38" width="38" height="12" rx="4" fill="#34C759" />
+                </svg>
+              </div>
+              <span class="text-xs font-bold uppercase tracking-wider text-sysBlue">Mobile Work</span>
+              <h3 class="text-lg font-bold text-sysInk mt-1">Remote &amp; Field Workers</h3>
+              <p class="text-xs sm:text-sm text-sysSlate mt-1.5 leading-relaxed">
+                Keeps client notes, calls, and work apps separated from casual apps while working from cafes or client sites.
+              </p>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-bold text-sysInk mb-1">
+                <span>Work Isolation</span>
+                <span class="text-sysBlue">High</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-zinc-200 overflow-hidden">
+                <div class="h-full bg-[#0071E3] rounded-full w-[94%]"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="apple-card-light p-5 flex flex-col justify-between gap-4">
+            <div>
+              <div class="w-full h-24 rounded-2xl bg-emerald-50 flex items-center justify-center mb-3.5">
+                <svg viewBox="0 0 100 72" class="w-24 h-16" role="img" aria-hidden="true">
+                  <rect x="24" y="12" width="52" height="48" rx="12" fill="#FFFFFF" stroke="#34C759" stroke-width="2.2" />
+                  <path d="M50 20 L65 26 V37 C65 47 50 53 50 53 C50 53 35 47 35 37 V26 Z" fill="#ECFDF5" stroke="#34C759" stroke-width="2" />
+                </svg>
+              </div>
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Field Notes</span>
+              <h3 class="text-lg font-bold text-sysInk mt-1">Students &amp; Journalists</h3>
+              <p class="text-xs sm:text-sm text-sysSlate mt-1.5 leading-relaxed">
+                Protects interviews, drafts, and research notes while moving between classes, interviews, and libraries.
+              </p>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-bold text-sysInk mb-1">
+                <span>Source &amp; Note Shield</span>
+                <span class="text-emerald-600">Strong</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-zinc-200 overflow-hidden">
+                <div class="h-full bg-[#34C759] rounded-full w-[95%]"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="apple-card-light p-5 flex flex-col justify-between gap-4">
+            <div>
+              <div class="w-full h-24 rounded-2xl bg-amber-50 flex items-center justify-center mb-3.5">
+                <svg viewBox="0 0 100 72" class="w-24 h-16" role="img" aria-hidden="true">
+                  <rect x="24" y="12" width="52" height="48" rx="12" fill="#FFFFFF" stroke="#FF9500" stroke-width="2.2" />
+                  <circle cx="50" cy="36" r="13" fill="#FFFBEB" stroke="#FF9500" stroke-width="2" />
+                  <path d="M50 29 V36 L55 40" fill="none" stroke="#FF9500" stroke-width="2.2" stroke-linecap="round" />
+                </svg>
+              </div>
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-600">In Transit</span>
+              <h3 class="text-lg font-bold text-sysInk mt-1">Commuters &amp; Travelers</h3>
+              <p class="text-xs sm:text-sm text-sysSlate mt-1.5 leading-relaxed">
+                Auto-restart and Cable port locks protect a locked phone when moving through busy stations or checkpoints.
+              </p>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-bold text-sysInk mb-1">
+                <span>Transit Lock Guard</span>
+                <span class="text-amber-600">Strong</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-zinc-200 overflow-hidden">
+                <div class="h-full bg-[#FF9500] rounded-full w-[88%]"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="apple-card-light p-5 flex flex-col justify-between gap-4">
+            <div>
+              <div class="w-full h-24 rounded-2xl bg-slate-100 flex items-center justify-center mb-3.5">
+                <svg viewBox="0 0 100 72" class="w-24 h-16" role="img" aria-hidden="true">
+                  <rect x="24" y="12" width="52" height="48" rx="12" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="2.2" />
+                  <circle cx="50" cy="30" r="8" fill="#1D1D1F" />
+                  <path d="M35 50 C37 42 63 42 65 50" fill="none" stroke="#1D1D1F" stroke-width="2.4" stroke-linecap="round" />
+                </svg>
+              </div>
+              <span class="text-xs font-bold uppercase tracking-wider text-sysInk">Everyday Calm</span>
+              <h3 class="text-lg font-bold text-sysInk mt-1">Everyday Privacy Seekers</h3>
+              <p class="text-xs sm:text-sm text-sysSlate mt-1.5 leading-relaxed">
+                Stops silent ad tracking and puts simple internet and sensor switches in your hands all day long.
+              </p>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-bold text-sysInk mb-1">
+                <span>Tracker Reduction</span>
+                <span class="text-sysInk">High</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-zinc-200 overflow-hidden">
+                <div class="h-full bg-[#1D1D1F] rounded-full w-[92%]"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: WHAT HAPPENS IF YOUR PHONE IS STOLEN OR LOST (LIGHT ALABASTER) -->
+    <section class="keynote-slide surface-light" data-index="7" aria-label="What Happens If Your Phone Is Stolen or Lost">
+      <div class="max-w-6xl w-full space-y-5">
+        <div class="anim-item flex flex-col md:flex-row md:items-end justify-between gap-3">
+          <div>
+            <p class="text-sm font-semibold text-sysBlue">Stolen or Lost Phone Protection</p>
+            <h2 class="headline-tight text-3xl sm:text-5xl font-extrabold text-sysInk mt-0.5">
+              What happens if your phone is stolen or left behind?
+            </h2>
+          </div>
+          <p class="text-sm sm:text-base text-sysSlate max-w-md">
+            Click a scenario below to walk through how GrapheneOS protects work notes, logins, and cables when a phone leaves your hands.
+          </p>
+        </div>
+
+        <div class="anim-item grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <div class="lg:col-span-5 space-y-2.5">
+            <button type="button" onclick="setTheftScenario('snatched_locked')" id="theftBtn1" class="w-full text-left p-3.5 rounded-2xl border transition cursor-pointer"></button>
+            <button type="button" onclick="setTheftScenario('cable_extract')" id="theftBtn2" class="w-full text-left p-3.5 rounded-2xl border transition cursor-pointer"></button>
+            <button type="button" onclick="setTheftScenario('left_idle_reboot')" id="theftBtn3" class="w-full text-left p-3.5 rounded-2xl border transition cursor-pointer"></button>
+            <button type="button" onclick="setTheftScenario('duress_wipe')" id="theftBtn4" class="w-full text-left p-3.5 rounded-2xl border transition cursor-pointer"></button>
+          </div>
+
+          <div class="lg:col-span-7 apple-card-light p-6 flex flex-col justify-between gap-4">
+            <div id="theftDiagramBox" class="bg-alabaster rounded-2xl p-3.5 border border-black/5"></div>
+            <div id="theftOutcomeCard" class="rounded-2xl bg-alabaster border border-black/10 p-4 space-y-2"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: HONEST TRADE-OFFS & LAUNCH WRAP-UP (MIDNIGHT TITANIUM) -->
+    <section class="keynote-slide surface-dark" data-index="8" aria-label="Honest Trade-Offs and Launch Wrap-Up">
+      <div class="max-w-6xl w-full space-y-6">
+        <div class="anim-item flex flex-col md:flex-row md:items-end justify-between gap-3">
+          <div>
+            <p class="text-sm font-semibold uppercase tracking-widest text-sky-400">
+              Honest Trade-Offs &amp; Launch Wrap-Up
+            </p>
+            <h2 class="headline-tight text-4xl sm:text-5xl font-extrabold text-white mt-1">
+              Clear strengths—and honest limits to know first.
+            </h2>
+          </div>
+          <p class="text-sm sm:text-base text-zinc-300 max-w-md">
+            Great technology is transparent about both what it solves and where you should plan ahead.
+          </p>
+        </div>
+
+        <div class="anim-item grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="apple-card-dark p-6 border-t-4 border-t-[#34C759] space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-2xl font-extrabold text-white">What GrapheneOS Solves</h3>
+              <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold">Core Wins</span>
+            </div>
+
+            <div class="space-y-3">
+              <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-emerald-500/25 text-emerald-300 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                <div>
+                  <div class="text-sm font-bold text-white">Protects Work &amp; Movement</div>
+                  <p class="text-xs text-zinc-300 mt-0.5">Keeps work apps boxed away from casual apps and stops background route/activity leaks.</p>
+                </div>
+              </div>
+
+              <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-emerald-500/25 text-emerald-300 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                <div>
+                  <div class="text-sm font-bold text-white">Charging vs. Cable Data Control</div>
+                  <p class="text-xs text-zinc-300 mt-0.5">Lets you charge safely while blocking cable data until you explicitly choose to allow it.</p>
+                </div>
+              </div>
+
+              <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-emerald-500/25 text-emerald-300 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                <div>
+                  <div class="text-sm font-bold text-white">Your Decision on App Permissions</div>
+                  <p class="text-xs text-zinc-300 mt-0.5">You choose whether apps get permissions—instead of giving silent or overly broad access by default.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="apple-card-dark p-6 border-t-4 border-t-[#FF9500] space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-2xl font-extrabold text-white">Real Limits to Keep in Mind</h3>
+              <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold">Plan Ahead</span>
+            </div>
+
+            <div class="space-y-3">
+              <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-amber-500/25 text-amber-300 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">!</span>
+                <div>
+                  <div class="text-sm font-bold text-white">Strict Bank or Work Apps May Be Picky</div>
+                  <p class="text-xs text-zinc-300 mt-0.5">Some bank, ID, or company apps check for a standard factory phone setup and may refuse to open.</p>
+                </div>
+              </div>
+
+              <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-amber-500/25 text-amber-300 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">!</span>
+                <div>
+                  <div class="text-sm font-bold text-white">Supported Phones Only</div>
+                  <p class="text-xs text-zinc-300 mt-0.5">Requires a supported phone model with the right built-in security chip.</p>
+                </div>
+              </div>
+
+              <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-amber-500/25 text-amber-300 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">!</span>
+                <div>
+                  <div class="text-sm font-bold text-white">Strong Passwords Still Matter</div>
+                  <p class="text-xs text-zinc-300 mt-0.5">A safe phone protects your device, but your work and personal accounts still need strong passwords.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="anim-item apple-card-dark p-6 border border-sky-400/35 text-center">
+          <p class="headline-tight text-3xl sm:text-4xl font-extrabold text-white">
+            Questions &amp; Live Q&amp;A
+          </p>
+          <p class="text-sm sm:text-base text-zinc-300 mt-1.5">
+            Thank you! Want to test charging, cable data choices, or app permissions again? Press Left Arrow to jump back.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.keynote-slide'));
+      const totalSlides = slides.length;
+      let activeIndex = 0;
+
+      const contextPresets = {
+        transit: {
+          label: 'Transit Route',
+          badge: 'Route Shield',
+          statusLine: 'Moving between stops • Sensor & network guarded',
+          stockPings: '42 pings',
+          note: 'While moving in transit, background pings and motion clues are kept from leaking your route.'
+        },
+        cafe: {
+          label: 'Cafe Wi-Fi',
+          badge: 'Public Net Safe',
+          statusLine: 'Shared cafe network • Boxed work apps & no ad leaks',
+          stockPings: '58 pings',
+          note: 'On public cafe Wi-Fi, boxed work apps and strict boundaries stop casual trackers from piggybacking.'
+        },
+        client: {
+          label: 'Client Site',
+          badge: 'Work Box Active',
+          statusLine: 'Working on-site • Notes & docs isolated from casual apps',
+          stockPings: '49 pings',
+          note: 'At a client or field site, work notes and chats stay separated from everyday apps and background pings.'
+        }
+      };
+
+      const permissionRequests = {
+        contacts: {
+          tabLabel: 'Contacts',
+          appName: 'Quick Notes & Share',
+          permissionTitle: 'Contacts Access',
+          reasonText: 'Wants to read your full phone contact list while you are working on the go.',
+          allowedOutcome: 'Allowed: App can read contact names, numbers & emails.',
+          deniedOutcome: 'Not Allowed: Contact list stays hidden; you only share 1 contact if needed.',
+          otherPhoneNote: 'Other phones often push broad list access or tie features to bundled permissions.'
+        },
+        camera: {
+          tabLabel: 'Camera',
+          appName: 'Map & Transit Helper',
+          permissionTitle: 'Camera Access',
+          reasonText: 'Asks for camera access even though you only need route directions right now.',
+          allowedOutcome: 'Allowed: App can open the camera lens when active.',
+          deniedOutcome: 'Not Allowed: Camera stays off; app still gives route directions.',
+          otherPhoneNote: 'Other phones may make extra permissions awkward or keep background hooks open.'
+        },
+        location: {
+          tabLabel: 'Location',
+          appName: 'Weather & Cafe Finder',
+          permissionTitle: 'Rough vs Exact Spot',
+          reasonText: 'Requests location tracking while you move from stop to stop.',
+          allowedOutcome: 'Allowed: App can track your spot and movement trail.',
+          deniedOutcome: 'Not Allowed: Your movement trail is not handed over.',
+          otherPhoneNote: 'Other phones frequently default to broad location/background tracking unless dug into.'
+        }
+      };
+
+      const theftScenarios = {
+        snatched_locked: {
+          title: '1. Taken While Screen Is Locked',
+          badge: 'Locks Sealed',
+          step1: 'Phone Taken Locked',
+          step2: 'PIN / Lock Required',
+          step3: 'Work & Notes Sealed',
+          headline: 'A locked screen stops casual peeking and keeps private data locked.',
+          detail: 'Work boxes, notes, and messages stay behind your lock screen—someone picking up the phone cannot read open apps or change settings easily.',
+          classAction: 'Change account passwords from another trusted device right away.'
+        },
+        cable_extract: {
+          title: '2. Plugged Into a Strange Cable or Laptop',
+          badge: 'Data Blocked',
+          step1: 'Cable Plugged In',
+          step2: 'Data Port Blocked',
+          step3: 'Files Stay Put',
+          headline: 'Plugging in a cable does not automatically hand over phone data.',
+          detail: 'Charging power can be separated from data transfer, and a locked phone blocks data exchange so someone cannot just pull files off over a cable.',
+          classAction: 'Keep cable data blocked unless unlocked and intentionally approved.'
+        },
+        left_idle_reboot: {
+          title: '3. Left Behind & Auto-Restarts on Its Own',
+          badge: 'Tighter Lock',
+          step1: 'Idle Timer Runs Out',
+          step2: 'Auto-Restart Happens',
+          step3: 'Locked Before First Unlock',
+          headline: 'Auto-restart puts the phone into a tighter locked state after sitting idle.',
+          detail: 'Once the phone restarts and has not yet been unlocked with your PIN, data locks stay in their most locked-down state.',
+          classAction: 'Set a sensible auto-restart timer suited to how you travel or work.'
+        },
+        duress_wipe: {
+          title: '4. Special Backup Wipe PIN Entered',
+          badge: 'Wipe Ready',
+          step1: 'Backup Wipe PIN Entered',
+          step2: 'Wipe Triggered',
+          step3: 'Sensitive Data Cleared',
+          headline: 'A special backup wipe PIN gives a fast last-resort wipe when needed.',
+          detail: 'If configured ahead of time, entering the backup wipe code clears sensitive data immediately rather than leaving it on the device.',
+          classAction: 'Only set this up if you understand it permanently wipes local data.'
+        }
+      };
+
+      const demoState = {
+        scene: 1,
+        workContext: 'transit',
+        allowInternet: false,
+        allowSensors: false,
+        approxLocationOnly: true,
+        scopedShare: true,
+        isolatedBoxPlay: true,
+        cableScenario: 'unplugged',
+        chargePhoneLocked: true,
+        autoRebootTriggered: false,
+        duressTriggered: false,
+        activePermKey: 'contacts',
+        permDecisions: {
+          contacts: 'deny',
+          camera: 'deny',
+          location: 'deny'
+        },
+        stolenTriggered: false,
+        theftScenario: 'snatched_locked'
+      };
+
+      function makeSwitchHtml(isOn, handlerExpr, activeBg) {
+        const bg = isOn ? (activeBg || '#34C759') : '#3F3F46';
+        const knobX = isOn ? 'translateX(20px)' : 'translateX(0px)';
+        return `
+          <button type="button" role="switch" aria-checked="${isOn}" onclick="${handlerExpr}" class="ios-switch cursor-pointer" style="background-color:${bg};">
+            <span class="ios-switch-knob" style="transform:${knobX};"></span>
+          </button>
+        `;
+      }
+
+      function syncSurfaceTheme(index) {
+        const currentSlide = slides[index];
+        if (!currentSlide) return;
+        const isDark = currentSlide.classList.contains('surface-dark');
+        document.body.style.backgroundColor = isDark ? '#0B0D12' : '#F5F5F7';
+      }
+
+      function goToSlide(nextIndex) {
+        if (nextIndex < 0 || nextIndex >= totalSlides || nextIndex === activeIndex) {
+          return;
+        }
+
+        const goingForward = nextIndex > activeIndex;
+
+        slides.forEach((slide, idx) => {
+          slide.classList.remove('active', 'exit-prev');
+          if (idx === activeIndex && goingForward) {
+            slide.classList.add('exit-prev');
+          }
+        });
+
+        activeIndex = nextIndex;
+        const targetSlide = slides[activeIndex];
+        targetSlide.classList.add('active');
+        targetSlide.scrollTop = 0;
+        syncSurfaceTheme(activeIndex);
+      }
+
+      function nextSlide() {
+        if (activeIndex < totalSlides - 1) {
+          goToSlide(activeIndex + 1);
+        }
+      }
+
+      function prevSlide() {
+        if (activeIndex > 0) {
+          goToSlide(activeIndex - 1);
+        }
+      }
+
+      function renderCableAndPermissionSlide() {
+        const lockBtn = document.getElementById('chargeLockToggleBtn');
+        const flowDiagram = document.getElementById('cableFlowDiagram');
+        const cableExplain = document.getElementById('cableFlowExplanation');
+
+        const btnUnplugged = document.getElementById('cableBtnUnplugged');
+        const btnChargeOnly = document.getElementById('cableBtnChargeOnly');
+        const btnAllowData = document.getElementById('cableBtnAllowData');
+
+        if (lockBtn) {
+          if (demoState.chargePhoneLocked) {
+            lockBtn.textContent = 'Phone: Locked 🔒';
+            lockBtn.className = 'px-3 py-1 rounded-full text-xs font-bold border bg-emerald-50 text-emerald-700 border-emerald-300 transition cursor-pointer';
+          } else {
+            lockBtn.textContent = 'Phone: Unlocked 🔓';
+            lockBtn.className = 'px-3 py-1 rounded-full text-xs font-bold border bg-blue-50 text-sysBlue border-blue-300 transition cursor-pointer';
+          }
+        }
+
+        const setCableBtnStyle = (el, active) => {
+          if (!el) return;
+          el.className = active
+            ? 'py-2 px-2.5 rounded-xl text-xs font-bold border bg-[#0071E3] text-white border-[#0071E3] shadow-sm transition cursor-pointer'
+            : 'py-2 px-2.5 rounded-xl text-xs font-bold border bg-alabaster text-sysInk border-black/10 hover:bg-zinc-200/70 transition cursor-pointer';
+        };
+
+        setCableBtnStyle(btnUnplugged, demoState.cableScenario === 'unplugged');
+        setCableBtnStyle(btnChargeOnly, demoState.cableScenario === 'charge_only');
+        setCableBtnStyle(btnAllowData, demoState.cableScenario === 'allow_data');
+
+        const isPlugged = demoState.cableScenario !== 'unplugged';
+        const dataAllowed = demoState.cableScenario === 'allow_data' && !demoState.chargePhoneLocked;
+        const dataBlockedByLock = demoState.cableScenario === 'allow_data' && demoState.chargePhoneLocked;
+
+        if (flowDiagram) {
+          flowDiagram.innerHTML = `
+            <svg viewBox="0 0 460 154" class="w-full h-auto" role="img" aria-label="Interactive cable charging vs data transfer decision flow">
+              <rect x="10" y="24" width="124" height="106" rx="14" fill="#FFFFFF" stroke="${isPlugged ? '#0071E3' : '#CBD5E1'}" stroke-width="1.8" />
+              <text x="72" y="52" fill="#1D1D1F" font-size="10.5" font-weight="800" text-anchor="middle">${isPlugged ? 'Cable Connected' : 'No Cable'}</text>
+              <text x="72" y="70" fill="#6E6E73" font-size="8.5" text-anchor="middle">${isPlugged ? 'Charger / Cable port' : 'Battery on its own'}</text>
+              <rect x="22" y="84" width="100" height="32" rx="8" fill="${isPlugged ? '#EFF6FF' : '#F8FAFC'}" />
+              <text x="72" y="104" fill="${isPlugged ? '#1D4ED8' : '#64748B'}" font-size="8.5" font-weight="700" text-anchor="middle">${isPlugged ? (demoState.chargePhoneLocked ? 'Screen Locked' : 'Screen Unlocked') : 'Ready to plug in'}</text>
+
+              <line x1="136" y1="54" x2="212" y2="54" stroke="${isPlugged ? '#16A34A' : '#CBD5E1'}" stroke-width="2.4" ${isPlugged ? 'class="svg-dash"' : ''} />
+              <rect x="214" y="34" width="114" height="40" rx="10" fill="${isPlugged ? '#F0FDF4' : '#F8FAFC'}" stroke="${isPlugged ? '#34C759' : '#CBD5E1'}" stroke-width="1.6" />
+              <text x="271" y="52" fill="${isPlugged ? '#166534' : '#64748B'}" font-size="9.5" font-weight="800" text-anchor="middle">Charging Power</text>
+              <text x="271" y="66" fill="${isPlugged ? '#15803D' : '#94A3B8'}" font-size="8" font-weight="700" text-anchor="middle">${isPlugged ? '⚡ Battery charging' : 'Idle'}</text>
+
+              <line x1="136" y1="108" x2="212" y2="108" stroke="${dataAllowed ? '#0071E3' : '#FF3B30'}" stroke-width="2.4" ${dataAllowed ? 'class="svg-dash"' : ''} />
+              <rect x="214" y="88" width="114" height="42" rx="10" fill="${dataAllowed ? '#EFF6FF' : '#FEF2F2'}" stroke="${dataAllowed ? '#0071E3' : '#FF3B30'}" stroke-width="1.6" />
+              <text x="271" y="106" fill="${dataAllowed ? '#1D4ED8' : '#991B1B'}" font-size="9.5" font-weight="800" text-anchor="middle">Cable Data</text>
+              <text x="271" y="120" fill="${dataAllowed ? '#0071E3' : '#B91C1C'}" font-size="8" font-weight="800" text-anchor="middle">${dataAllowed ? 'ALLOWED BY YOU' : (dataBlockedByLock ? 'LOCKED • BLOCKED' : 'BLOCKED')}</text>
+
+              <rect x="348" y="24" width="102" height="106" rx="14" fill="#111520" stroke="#34C759" stroke-width="2" />
+              <text x="399" y="54" fill="#86EFAC" font-size="10" font-weight="800" text-anchor="middle">GrapheneOS</text>
+              <text x="399" y="74" fill="#FFFFFF" font-size="8.5" text-anchor="middle">${!isPlugged ? '88% Battery' : 'Charging 89%'}</text>
+              <text x="399" y="96" fill="${dataAllowed ? '#7DD3FC' : '#86EFAC'}" font-size="8.5" font-weight="700" text-anchor="middle">${dataAllowed ? 'Data Open' : 'Storage Safe'}</text>
+              <text x="399" y="114" fill="#D4D4D8" font-size="7.5" text-anchor="middle">${demoState.chargePhoneLocked ? 'Lock guard on' : 'Unlocked choice'}</text>
+            </svg>
+          `;
+        }
+
+        if (cableExplain) {
+          if (!isPlugged) {
+            cableExplain.textContent = 'Unplugged: Try "Charge (Block Data)" or "Allow Data" to see how charging works safely while keeping cable data under your control.';
+          } else if (demoState.cableScenario === 'charge_only') {
+            cableExplain.textContent = 'Charge (Block Data): Your phone charges safely while data transfer over the cable stays off—great at public charging spots or while moving.';
+          } else if (demoState.chargePhoneLocked) {
+            cableExplain.textContent = 'Phone is Locked: Even if you pick "Allow Data", a locked phone blocks data transfer until you unlock—click "Phone: Locked" above to test unlocking first.';
+          } else {
+            cableExplain.textContent = 'Allow Data (Unlocked): Because you unlocked the phone and chose Allow Data, file/data transfer is permitted for this connection.';
+          }
+        }
+
+        const req = permissionRequests[demoState.activePermKey] || permissionRequests.contacts;
+        const decision = demoState.permDecisions[demoState.activePermKey] || 'deny';
+
+        const tabs = [
+          { key: 'contacts', id: 'permTabContacts' },
+          { key: 'camera', id: 'permTabCamera' },
+          { key: 'location', id: 'permTabLocation' }
+        ];
+
+        tabs.forEach((t) => {
+          const btn = document.getElementById(t.id);
+          if (!btn) return;
+          const item = permissionRequests[t.key];
+          const chosen = demoState.permDecisions[t.key];
+          const isSelected = demoState.activePermKey === t.key;
+          const badge = chosen === 'allow' ? '✓ Allowed' : '✕ Denied';
+          btn.textContent = `${item.tabLabel} (${badge})`;
+          btn.className = isSelected
+            ? 'py-2 px-2 rounded-xl text-xs font-bold border bg-sysInk text-white border-sysInk transition cursor-pointer'
+            : 'py-2 px-2 rounded-xl text-xs font-bold border bg-alabaster text-sysInk border-black/10 hover:bg-zinc-200/70 transition cursor-pointer';
+        });
+
+        const permCard = document.getElementById('permissionDecisionCard');
+        if (permCard) {
+          permCard.innerHTML = `
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-sysBlue">App Asking • ${req.appName}</div>
+                <div class="text-base font-extrabold text-sysInk mt-0.5">Allow "${req.permissionTitle}"?</div>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${decision === 'allow' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">
+                ${decision === 'allow' ? 'Allowed by You' : 'Denied by You'}
+              </span>
+            </div>
+            <p class="text-xs text-sysSlate leading-relaxed">${req.reasonText}</p>
+            <div class="grid grid-cols-2 gap-2.5 pt-1">
+              <button type="button" onclick="setPermissionDecision('${demoState.activePermKey}', 'deny')" class="py-2 px-3 rounded-xl text-xs font-bold border transition cursor-pointer ${decision === 'deny' ? 'bg-[#34C759] text-white border-[#34C759]' : 'bg-white text-sysInk border-black/15 hover:bg-zinc-50'}">
+                Don't Allow (Block)
+              </button>
+              <button type="button" onclick="setPermissionDecision('${demoState.activePermKey}', 'allow')" class="py-2 px-3 rounded-xl text-xs font-bold border transition cursor-pointer ${decision === 'allow' ? 'bg-[#0071E3] text-white border-[#0071E3]' : 'bg-white text-sysInk border-black/15 hover:bg-zinc-50'}">
+                Allow Permission
+              </button>
+            </div>
+            <p class="text-xs font-semibold ${decision === 'allow' ? 'text-amber-800' : 'text-emerald-700'}">
+              ${decision === 'allow' ? req.allowedOutcome : req.deniedOutcome}
+            </p>
+          `;
+        }
+
+        const compBox = document.getElementById('permissionComparisonBox');
+        if (compBox) {
+          const allowedCount = Object.values(demoState.permDecisions).filter((v) => v === 'allow').length;
+          compBox.innerHTML = `
+            <div class="rounded-2xl bg-emerald-50/90 border border-emerald-200 p-3">
+              <div class="text-xs font-extrabold text-emerald-900">On GrapheneOS</div>
+              <p class="text-xs text-emerald-800 mt-1 leading-relaxed">
+                <strong>${3 - allowedCount} of 3</strong> requests blocked and <strong>${allowedCount}</strong> allowed—only because you chose each one directly.
+              </p>
+            </div>
+            <div class="rounded-2xl bg-rose-50/90 border border-rose-200 p-3">
+              <div class="text-xs font-extrabold text-rose-900">Why It Differs From Other Phones</div>
+              <p class="text-xs text-rose-800 mt-1 leading-relaxed">
+                ${req.otherPhoneNote}
+              </p>
+            </div>
+          `;
+        }
+      }
+
+      function renderDemoPhone() {
+        const screen = document.getElementById('demoPhoneScreen');
+        const sideDiagram = document.getElementById('demoSideDiagram');
+        const sideCaption = document.getElementById('demoSideCaption');
+        const topClock = document.getElementById('phoneClockTop');
+        const batteryBadge = document.getElementById('phoneBatteryBadge');
+        if (!screen || !sideDiagram || !sideCaption) return;
+
+        const pluggedInScene3 = demoState.scene === 3 && demoState.cableScenario !== 'unplugged';
+        if (topClock) {
+          topClock.textContent = demoState.scene === 3 ? 'LOCKED' : '09:41';
+        }
+        if (batteryBadge) {
+          batteryBadge.textContent = pluggedInScene3 ? '⚡ 89%' : '88%';
+        }
+
+        [1, 2, 3].forEach((num) => {
+          const btn = document.getElementById('demoTab' + num);
+          if (btn) {
+            btn.classList.toggle('active-tab', demoState.scene === num);
+          }
+        });
+
+        if (demoState.scene === 1) {
+          const ctx = contextPresets[demoState.workContext] || contextPresets.transit;
+
+          screen.innerHTML = `
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-1 pt-0.5">
+                <button type="button" onclick="setWorkContext('transit')" class="context-chip flex-1 py-1 px-1.5 rounded-lg border border-white/12 bg-white/5 text-[9.5px] font-bold text-zinc-300 ${demoState.workContext === 'transit' ? 'active-chip' : ''}">
+                  Transit
+                </button>
+                <button type="button" onclick="setWorkContext('cafe')" class="context-chip flex-1 py-1 px-1.5 rounded-lg border border-white/12 bg-white/5 text-[9.5px] font-bold text-zinc-300 ${demoState.workContext === 'cafe' ? 'active-chip' : ''}">
+                  Cafe Wi-Fi
+                </button>
+                <button type="button" onclick="setWorkContext('client')" class="context-chip flex-1 py-1 px-1.5 rounded-lg border border-white/12 bg-white/5 text-[9.5px] font-bold text-zinc-300 ${demoState.workContext === 'client' ? 'active-chip' : ''}">
+                  Client Site
+                </button>
+              </div>
+
+              <div class="text-center">
+                <div class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/8 border border-white/10 text-[9.5px] font-semibold text-zinc-300">
+                  <span>${ctx.label}</span>
+                  <span class="text-emerald-400">• ${ctx.badge}</span>
+                </div>
+                <div class="text-3xl font-extrabold tracking-tight text-white mt-0.5">09:41</div>
+              </div>
+
+              <div class="rounded-2xl bg-gradient-to-r from-emerald-500/15 to-sky-500/10 border border-emerald-400/30 p-2">
+                <div class="flex items-center justify-between text-[10px] font-bold">
+                  <span class="text-emerald-300 flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-[#34C759]"></span>
+                    0 Background Trackers
+                  </span>
+                  <span class="text-zinc-300 font-semibold">${ctx.badge}</span>
+                </div>
+                <div class="mt-1.5 flex items-center justify-between text-[9px] text-zinc-300 bg-black/30 rounded-xl px-2 py-1">
+                  <span>GrapheneOS: <strong class="text-emerald-300">0 pings</strong></span>
+                  <span>Standard Phone: <strong class="text-rose-300">${ctx.stockPings}</strong></span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-4 gap-1.5 text-center text-[9px] font-medium text-zinc-200">
+                <div class="flex flex-col items-center gap-0.5">
+                  <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-emerald-400 to-emerald-600 shadow-md flex items-center justify-center text-sm">📞</div>
+                  <span>Calls</span>
+                </div>
+                <div class="flex flex-col items-center gap-0.5">
+                  <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-sky-400 to-blue-600 shadow-md flex items-center justify-center text-sm">💬</div>
+                  <span>Team Chat</span>
+                </div>
+                <div class="flex flex-col items-center gap-0.5">
+                  <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-600 shadow-md flex items-center justify-center text-sm">🗺️</div>
+                  <span>Route Maps</span>
+                </div>
+                <div class="flex flex-col items-center gap-0.5">
+                  <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-teal-400 to-emerald-600 shadow-md flex items-center justify-center text-sm">📝</div>
+                  <span>Work Notes</span>
+                </div>
+                <div class="flex flex-col items-center gap-0.5">
+                  <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-cyan-400 to-blue-500 shadow-md flex items-center justify-center text-sm">🌐</div>
+                  <span>Browser</span>
+                </div>
+                <div class="flex flex-col items-center gap-0.5">
+                  <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-zinc-600 to-zinc-800 shadow-md flex items-center justify-center text-sm">📷</div>
+                  <span>Camera</span>
+                </div>
+                <div class="flex flex-col items-center gap-0.5">
+                  <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 shadow-md flex items-center justify-center text-sm">📦</div>
+                  <span>Work Box</span>
+                </div>
+                <div class="flex flex-col items-center gap-0.5">
+                  <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-slate-600 to-slate-800 shadow-md flex items-center justify-center text-sm">⚙️</div>
+                  <span>Settings</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-full bg-white/10 border border-white/12 px-3 py-1.5 flex items-center justify-between text-[9.5px] text-zinc-200 mt-1.5">
+              <span class="truncate">${ctx.statusLine}</span>
+              <span class="text-emerald-300 font-bold shrink-0 ml-1">● Safe</span>
+            </div>
+          `;
+
+          sideDiagram.innerHTML = `
+            <svg viewBox="0 0 220 155" class="w-full h-auto" role="img" aria-label="Tracker blocker comparison chart for selected work and travel context">
+              <text x="110" y="18" fill="#86EFAC" font-size="9.5" font-weight="800" text-anchor="middle">${ctx.label} Leak Check</text>
+              <rect x="14" y="32" width="192" height="44" rx="10" fill="rgba(52, 199, 89, 0.16)" stroke="#34C759" />
+              <text x="24" y="51" fill="#FFFFFF" font-size="9" font-weight="700">GrapheneOS</text>
+              <text x="24" y="65" fill="#86EFAC" font-size="8.5">0 quiet tracker &amp; route pings</text>
+
+              <rect x="14" y="88" width="192" height="52" rx="10" fill="rgba(255, 59, 48, 0.16)" stroke="#FF3B30" />
+              <text x="24" y="108" fill="#FFFFFF" font-size="9" font-weight="700">Normal Phone</text>
+              <text x="24" y="122" fill="#FCA5A5" font-size="8.5">${ctx.stockPings} in ${ctx.label.toLowerCase()}</text>
+            </svg>
+          `;
+          sideCaption.textContent = ctx.note;
+        } else if (demoState.scene === 2) {
+          const activeSwitchesCount = [
+            demoState.allowInternet,
+            demoState.allowSensors,
+            demoState.approxLocationOnly,
+            demoState.scopedShare,
+            demoState.isolatedBoxPlay
+          ].filter(Boolean).length;
+
+          screen.innerHTML = `
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between rounded-2xl bg-white/7 border border-white/10 px-2.5 py-1.5">
+                <div class="flex items-center gap-2">
+                  <div class="w-7 h-7 rounded-xl bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center text-xs shadow">💼</div>
+                  <div>
+                    <div class="text-[11.5px] font-extrabold text-white leading-tight">Field Notes &amp; Docs</div>
+                    <div class="text-[9px] text-sky-300 font-semibold">Isolated Work App</div>
+                  </div>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[9px] font-bold">Boxed</span>
+              </div>
+
+              <div class="px-2.5 py-1.5 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between gap-2">
+                <div>
+                  <div class="text-[11px] font-bold text-white">Network Access</div>
+                  <div class="text-[9px] text-zinc-400">${demoState.allowInternet ? 'Can sync on network' : 'Offline • Safe on transit Wi-Fi'}</div>
+                </div>
+                ${makeSwitchHtml(demoState.allowInternet, "toggleDemoOption('allowInternet')", '#34C759')}
+              </div>
+
+              <div class="px-2.5 py-1.5 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between gap-2">
+                <div>
+                  <div class="text-[11px] font-bold text-white">Sensors &amp; Motion</div>
+                  <div class="text-[9px] text-zinc-400">${demoState.allowSensors ? 'Motion sensors active' : 'Blocked • Stops movement clues'}</div>
+                </div>
+                ${makeSwitchHtml(demoState.allowSensors, "toggleDemoOption('allowSensors')", '#34C759')}
+              </div>
+
+              <div class="px-2.5 py-1.5 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between gap-2">
+                <div>
+                  <div class="text-[11px] font-bold text-white">Rough Area Only</div>
+                  <div class="text-[9px] text-zinc-400">${demoState.approxLocationOnly ? 'Rough area only • Exact spot hidden' : 'Exact route / GPS allowed'}</div>
+                </div>
+                ${makeSwitchHtml(demoState.approxLocationOnly, "toggleDemoOption('approxLocationOnly')", '#0071E3')}
+              </div>
+
+              <div class="px-2.5 py-1.5 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between gap-2">
+                <div>
+                  <div class="text-[11px] font-bold text-white">1 File / Contact Only</div>
+                  <div class="text-[9px] text-zinc-400">${demoState.scopedShare ? 'Only 1 item picked • Rest hidden' : 'Full folder / list exposed'}</div>
+                </div>
+                ${makeSwitchHtml(demoState.scopedShare, "toggleDemoOption('scopedShare')", '#0071E3')}
+              </div>
+
+              <div class="px-2.5 py-1.5 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between gap-2">
+                <div>
+                  <div class="text-[11px] font-bold text-white">Isolated Google Play</div>
+                  <div class="text-[9px] text-zinc-400">${demoState.isolatedBoxPlay ? 'Work app boxed cleanly' : 'Disabled'}</div>
+                </div>
+                ${makeSwitchHtml(demoState.isolatedBoxPlay, "toggleDemoOption('isolatedBoxPlay')", '#0071E3')}
+              </div>
+            </div>
+
+            <div class="mt-1.5 rounded-xl bg-white/5 border border-white/10 px-2.5 py-1.5 text-[9.5px] text-zinc-300 flex items-center justify-between">
+              <span>${activeSwitchesCount} of 5 options active</span>
+              <span class="font-bold text-sky-300">${demoState.approxLocationOnly ? 'Area Masked' : 'Exact GPS'}</span>
+            </div>
+          `;
+
+          sideDiagram.innerHTML = `
+            <svg viewBox="0 0 220 155" class="w-full h-auto" role="img" aria-label="Live work app connection and isolated box diagram">
+              <rect x="12" y="16" width="84" height="122" rx="12" fill="rgba(0, 113, 227, 0.18)" stroke="#38BDF8" stroke-dasharray="4 3" />
+              <text x="54" y="36" fill="#FFFFFF" font-size="9" font-weight="800" text-anchor="middle">Work Box</text>
+              <text x="54" y="52" fill="#BAE6FD" font-size="7.5" text-anchor="middle">${demoState.isolatedBoxPlay ? 'Play Boxed' : 'No Play'}</text>
+              <text x="54" y="70" fill="${demoState.approxLocationOnly ? '#86EFAC' : '#FDE68A'}" font-size="7.5" font-weight="700" text-anchor="middle">${demoState.approxLocationOnly ? 'Rough Area' : 'Exact GPS'}</text>
+              <text x="54" y="88" fill="${demoState.scopedShare ? '#86EFAC' : '#FDE68A'}" font-size="7.5" font-weight="700" text-anchor="middle">${demoState.scopedShare ? '1 File/Contact' : 'Full Folder'}</text>
+              <text x="54" y="122" fill="#86EFAC" font-size="7.5" font-weight="700" text-anchor="middle">No VIP Power</text>
+
+              <line x1="98" y1="48" x2="136" y2="48" stroke="${demoState.allowInternet ? '#34C759' : '#FF3B30'}" stroke-width="2.2" ${demoState.allowInternet ? 'class="svg-dash"' : ''} />
+              <rect x="138" y="28" width="70" height="40" rx="9" fill="${demoState.allowInternet ? 'rgba(52,199,89,0.18)' : 'rgba(255,59,48,0.18)'}" stroke="${demoState.allowInternet ? '#34C759' : '#FF3B30'}" />
+              <text x="173" y="46" fill="#FFFFFF" font-size="8" font-weight="700" text-anchor="middle">Network</text>
+              <text x="173" y="59" fill="${demoState.allowInternet ? '#86EFAC' : '#FCA5A5'}" font-size="7.5" font-weight="800" text-anchor="middle">${demoState.allowInternet ? 'ALLOWED' : 'BLOCKED'}</text>
+
+              <line x1="98" y1="104" x2="136" y2="104" stroke="${demoState.allowSensors ? '#34C759' : '#FF3B30'}" stroke-width="2.2" ${demoState.allowSensors ? 'class="svg-dash"' : ''} />
+              <rect x="138" y="84" width="70" height="40" rx="9" fill="${demoState.allowSensors ? 'rgba(52,199,89,0.18)' : 'rgba(255,59,48,0.18)'}" stroke="${demoState.allowSensors ? '#34C759' : '#FF3B30'}" />
+              <text x="173" y="102" fill="#FFFFFF" font-size="8" font-weight="700" text-anchor="middle">Sensors</text>
+              <text x="173" y="115" fill="${demoState.allowSensors ? '#86EFAC' : '#FCA5A5'}" font-size="7.5" font-weight="800" text-anchor="middle">${demoState.allowSensors ? 'ALLOWED' : 'BLOCKED'}</text>
+            </svg>
+          `;
+
+          const locText = demoState.approxLocationOnly ? 'Rough area only.' : 'Exact spot allowed.';
+          const shareText = demoState.scopedShare ? 'Only 1 picked item shared.' : 'Full library/list open.';
+          sideCaption.textContent = `${demoState.allowInternet ? 'Network ON.' : 'Network OFF.'} ${locText} ${shareText}`;
+        } else {
+          let statusTitle = 'Locked While Moving • Armed';
+          let statusSub = 'Cable data off • Auto-restart active';
+          let statusColor = 'border-emerald-400/35 bg-emerald-500/12 text-emerald-200';
+          let lockIcon = '🔒';
+
+          if (demoState.duressTriggered) {
+            statusTitle = 'Backup Wipe PIN Triggered';
+            statusSub = 'Emergency data wipe executed';
+            statusColor = 'border-rose-400/50 bg-rose-500/20 text-rose-200';
+            lockIcon = '⚠️';
+          } else if (demoState.stolenTriggered) {
+            statusTitle = 'Stolen / Left Behind Mode';
+            statusSub = 'Screen locked • Cable data off • Locks sealed';
+            statusColor = 'border-amber-400/50 bg-amber-500/20 text-amber-200';
+            lockIcon = '🛡️';
+          } else if (demoState.autoRebootTriggered) {
+            statusTitle = 'Auto-Restart Completed';
+            statusSub = 'Unlock locks stay tightly sealed until first PIN';
+            statusColor = 'border-sky-400/45 bg-sky-500/18 text-sky-200';
+            lockIcon = '🔄';
+          } else if (demoState.cableScenario === 'charge_only') {
+            statusTitle = 'Charging Safely • Data Blocked';
+            statusSub = 'Power flows in • Cable data port disabled';
+            statusColor = 'border-emerald-400/45 bg-emerald-500/16 text-emerald-200';
+            lockIcon = '⚡';
+          } else if (demoState.cableScenario === 'allow_data') {
+            statusTitle = 'Cable Data Blocked While Locked';
+            statusSub = 'Unlock phone first before allowing cable data';
+            statusColor = 'border-amber-400/50 bg-amber-500/20 text-amber-200';
+            lockIcon = '🔌';
+          }
+
+          screen.innerHTML = `
+            <div class="space-y-2">
+              <div class="text-center pt-0.5">
+                <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white/10 border border-white/12 text-[10px] font-bold text-emerald-300">
+                  <span>${lockIcon}</span>
+                  <span>${demoState.duressTriggered ? 'Emergency State' : (pluggedInScene3 ? 'Cable Connected' : 'Locked In Transit')}</span>
+                </div>
+                <div class="text-3xl font-extrabold tracking-tight text-white mt-1">09:41</div>
+              </div>
+
+              <div class="rounded-2xl border p-2 text-left ${statusColor}">
+                <div class="text-[11px] font-extrabold">${statusTitle}</div>
+                <div class="text-[9.5px] opacity-90 mt-0.5">${statusSub}</div>
+              </div>
+
+              <div class="space-y-1.5">
+                <button type="button" onclick="triggerLockDemo('charge')" class="w-full py-1.5 px-3 rounded-xl bg-white/8 hover:bg-white/14 border border-white/12 text-[10px] font-bold text-white flex items-center justify-between transition">
+                  <span>1. Plug Cable: Charge Only</span>
+                  <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[9px]">⚡ Power</span>
+                </button>
+
+                <button type="button" onclick="triggerLockDemo('usb_data')" class="w-full py-1.5 px-3 rounded-xl bg-white/8 hover:bg-white/14 border border-white/12 text-[10px] font-bold text-white flex items-center justify-between transition">
+                  <span>2. Plug Cable: Ask Data Transfer</span>
+                  <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[9px]">🔌 Guarded</span>
+                </button>
+
+                <button type="button" onclick="triggerLockDemo('reboot')" class="w-full py-1.5 px-3 rounded-xl bg-white/8 hover:bg-white/14 border border-white/12 text-[10px] font-bold text-white flex items-center justify-between transition">
+                  <span>3. Idle Auto-Restart Timer</span>
+                  <span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 text-[9px]">🔄 Seal</span>
+                </button>
+
+                <button type="button" onclick="triggerLockDemo('duress')" class="w-full py-1.5 px-3 rounded-xl bg-rose-500/12 hover:bg-rose-500/22 border border-rose-400/30 text-[10px] font-bold text-rose-200 flex items-center justify-between transition">
+                  <span>4. Enter Backup Wipe PIN</span>
+                  <span class="px-2 py-0.5 rounded bg-rose-500/25 text-rose-300 text-[9px]">⚠️ Wipe</span>
+                </button>
+
+                <button type="button" onclick="triggerLockDemo('reset')" class="w-full py-1.5 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-[9.5px] font-semibold text-zinc-300 flex items-center justify-between transition">
+                  <span>5. Unplug &amp; Reset State</span>
+                  <span class="text-sky-300 font-bold text-[9px]">Armed</span>
+                </button>
+
+                <button type="button" onclick="triggerLockDemo('stolen')" class="w-full py-1.5 px-3 rounded-xl bg-amber-500/12 hover:bg-amber-500/22 border border-amber-400/30 text-[9.5px] font-bold text-amber-200 flex items-center justify-between transition">
+                  <span>6. Phone Stolen / Left Behind</span>
+                  <span class="px-2 py-0.5 rounded bg-amber-500/25 text-amber-300 text-[9px]">🛡️ Sealed</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between px-2 pt-1 text-[9.5px] text-zinc-400">
+              <span class="px-2 py-0.5 rounded-full bg-white/8">Emergency</span>
+              <span class="text-zinc-300 font-semibold">PIN / Fingerprint / Face</span>
+              <span class="px-2 py-0.5 rounded-full bg-white/8">Camera</span>
+            </div>
+          `;
+
+          sideDiagram.innerHTML = `
+            <svg viewBox="0 0 220 155" class="w-full h-auto" role="img" aria-label="Charging power vs cable data protection visual">
+              <rect x="14" y="16" width="192" height="54" rx="10" fill="${pluggedInScene3 ? 'rgba(52,199,89,0.18)' : 'rgba(255,255,255,0.06)'}" stroke="${pluggedInScene3 ? '#34C759' : 'rgba(255,255,255,0.2)'}" />
+              <text x="110" y="38" fill="#FFFFFF" font-size="9" font-weight="800" text-anchor="middle">Charging &amp; Cable Port</text>
+              <text x="110" y="54" fill="${pluggedInScene3 ? '#86EFAC' : '#D4D4D8'}" font-size="8" font-weight="700" text-anchor="middle">${demoState.cableScenario === 'charge_only' ? 'Charging ON • Data OFF' : (demoState.cableScenario === 'allow_data' ? 'Data blocked while locked' : 'Unplugged • Port guarded')}</text>
+
+              <rect x="14" y="84" width="192" height="54" rx="10" fill="${demoState.duressTriggered ? 'rgba(255,59,48,0.2)' : 'rgba(52,199,89,0.16)'}" stroke="${demoState.duressTriggered ? '#FF3B30' : '#34C759'}" />
+              <text x="110" y="106" fill="#FFFFFF" font-size="9" font-weight="800" text-anchor="middle">${demoState.duressTriggered ? 'Emergency Wipe Code' : 'Saved Data Locked'}</text>
+              <text x="110" y="122" fill="${demoState.duressTriggered ? '#FCA5A5' : '#86EFAC'}" font-size="8" font-weight="700" text-anchor="middle">${demoState.duressTriggered ? 'Data cleared safely' : 'Auto-restart locks data tighter'}</text>
+            </svg>
+          `;
+          sideCaption.textContent = demoState.duressTriggered
+            ? 'A special backup wipe PIN clears sensitive data as a last-resort backup if needed.'
+            : demoState.stolenTriggered
+              ? 'Even if taken while working or traveling, a locked phone blocks cable data and keeps data locks guarded.'
+              : demoState.autoRebootTriggered
+                ? 'Auto-restart restarted the phone into a tightly locked state while idle.'
+                : demoState.cableScenario === 'charge_only'
+                  ? 'Charging works normally while data transfer over the cable remains blocked.'
+                  : demoState.cableScenario === 'allow_data'
+                    ? 'A locked phone blocks cable data transfer until you unlock and explicitly choose to allow it.'
+                    : 'Plug in a cable or test lock defenses to see how power and data stay separated.';
+        }
+      }
+
+      function renderTheftSlide() {
+        const sc = theftScenarios[demoState.theftScenario] || theftScenarios.snatched_locked;
+        const keys = ['snatched_locked', 'cable_extract', 'left_idle_reboot', 'duress_wipe'];
+
+        keys.forEach((k, idx) => {
+          const btn = document.getElementById('theftBtn' + (idx + 1));
+          if (!btn) return;
+          const item = theftScenarios[k];
+          const isActive = demoState.theftScenario === k;
+          btn.className = isActive
+            ? 'w-full text-left p-3.5 rounded-2xl border bg-[#0071E3] text-white border-[#0071E3] shadow-md transition cursor-pointer'
+            : 'w-full text-left p-3.5 rounded-2xl border bg-white text-sysInk border-black/10 hover:bg-zinc-50 transition cursor-pointer';
+          btn.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-extrabold">${item.title}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${isActive ? 'bg-white/20 text-white' : 'bg-emerald-50 text-emerald-700'}">${item.badge}</span>
+            </div>
+          `;
+        });
+
+        const diag = document.getElementById('theftDiagramBox');
+        if (diag) {
+          diag.innerHTML = `
+            <svg viewBox="0 0 500 150" class="w-full h-auto" role="img" aria-label="Three-step protection flow when a phone is lost or stolen">
+              <rect x="12" y="24" width="142" height="102" rx="14" fill="#FFFFFF" stroke="#0071E3" stroke-width="1.8" />
+              <text x="83" y="54" fill="#1D1D1F" font-size="10.5" font-weight="800" text-anchor="middle">Step 1 • Trigger</text>
+              <text x="83" y="76" fill="#0071E3" font-size="9.5" font-weight="700" text-anchor="middle">${sc.step1}</text>
+              <text x="83" y="96" fill="#6E6E73" font-size="8" text-anchor="middle">Device away from you</text>
+
+              <line x1="156" y1="75" x2="180" y2="75" stroke="#34C759" stroke-width="2.4" class="svg-dash" />
+
+              <rect x="182" y="24" width="142" height="102" rx="14" fill="#F0FDF4" stroke="#34C759" stroke-width="1.8" />
+              <text x="253" y="54" fill="#166534" font-size="10.5" font-weight="800" text-anchor="middle">Step 2 • Defense</text>
+              <text x="253" y="76" fill="#15803D" font-size="9.5" font-weight="700" text-anchor="middle">${sc.step2}</text>
+              <text x="253" y="96" fill="#166534" font-size="8" text-anchor="middle">Automatic guard active</text>
+
+              <line x1="326" y1="75" x2="350" y2="75" stroke="#0071E3" stroke-width="2.4" class="svg-dash" />
+
+              <rect x="352" y="24" width="136" height="102" rx="14" fill="#111520" stroke="#38BDF8" stroke-width="1.8" />
+              <text x="420" y="54" fill="#7DD3FC" font-size="10.5" font-weight="800" text-anchor="middle">Step 3 • Result</text>
+              <text x="420" y="76" fill="#FFFFFF" font-size="9.5" font-weight="700" text-anchor="middle">${sc.step3}</text>
+              <text x="420" y="96" fill="#86EFAC" font-size="8" font-weight="700" text-anchor="middle">Data stays protected</text>
+            </svg>
+          `;
+        }
+
+        const outCard = document.getElementById('theftOutcomeCard');
+        if (outCard) {
+          outCard.innerHTML = `
+            <div class="text-base font-extrabold text-sysInk">${sc.headline}</div>
+            <p class="text-xs sm:text-sm text-sysSlate leading-relaxed">${sc.detail}</p>
+            <div class="pt-1 text-xs font-bold text-sysBlue">Smart habit: ${sc.classAction}</div>
+          `;
+        }
+      }
+
+      window.selectDemoScene = function (sceneNum) {
+        demoState.scene = sceneNum;
+        renderDemoPhone();
+      };
+
+      window.setWorkContext = function (ctxKey) {
+        if (contextPresets[ctxKey]) {
+          demoState.workContext = ctxKey;
+          renderDemoPhone();
+        }
+      };
+
+      window.toggleDemoOption = function (key) {
+        if (typeof demoState[key] === 'boolean') {
+          demoState[key] = !demoState[key];
+          renderDemoPhone();
+        }
+      };
+
+      window.triggerLockDemo = function (action) {
+        demoState.autoRebootTriggered = false;
+        demoState.duressTriggered = false;
+        demoState.stolenTriggered = false;
+
+        if (action === 'charge') {
+          demoState.cableScenario = 'charge_only';
+        } else if (action === 'usb_data') {
+          demoState.cableScenario = 'allow_data';
+        } else if (action === 'reboot') {
+          demoState.cableScenario = 'unplugged';
+          demoState.autoRebootTriggered = true;
+        } else if (action === 'duress') {
+          demoState.cableScenario = 'unplugged';
+          demoState.duressTriggered = true;
+        } else if (action === 'stolen') {
+          demoState.cableScenario = 'unplugged';
+          demoState.stolenTriggered = true;
+        } else {
+          demoState.cableScenario = 'unplugged';
+        }
+        renderDemoPhone();
+        renderCableAndPermissionSlide();
+      };
+
+      window.setCableScenario = function (scenario) {
+        demoState.cableScenario = scenario;
+        renderCableAndPermissionSlide();
+        renderDemoPhone();
+      };
+
+      window.toggleChargePhoneLock = function () {
+        demoState.chargePhoneLocked = !demoState.chargePhoneLocked;
+        renderCableAndPermissionSlide();
+      };
+
+      window.selectPermissionRequest = function (permKey) {
+        if (permissionRequests[permKey]) {
+          demoState.activePermKey = permKey;
+          renderCableAndPermissionSlide();
+        }
+      };
+
+      window.setPermissionDecision = function (permKey, decision) {
+        if (permissionRequests[permKey] && (decision === 'allow' || decision === 'deny')) {
+          demoState.permDecisions[permKey] = decision;
+          renderCableAndPermissionSlide();
+        }
+      };
+
+      window.setTheftScenario = function (key) {
+        if (theftScenarios[key]) {
+          demoState.theftScenario = key;
+          renderTheftSlide();
+        }
+      };
+
+      document.addEventListener('keydown', function (event) {
+        const tag = document.activeElement && document.activeElement.tagName;
+        if ((event.key === ' ' || event.key === 'Enter') && tag === 'BUTTON') {
+          return;
+        }
+
+        if (event.key === 'ArrowRight' || event.key === ' ' || event.key === 'Enter') {
+          event.preventDefault();
+          nextSlide();
+        } else if (event.key === 'ArrowLeft' || event.key === 'Backspace') {
+          event.preventDefault();
+          prevSlide();
+        }
+      });
+
+      syncSurfaceTheme(activeIndex);
+      renderDemoPhone();
+      renderCableAndPermissionSlide();
+      renderTheftSlide();
+    })();
+  </script>
+</body>
+</html>
